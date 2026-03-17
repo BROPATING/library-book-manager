@@ -1,0 +1,50 @@
+<div class="page-wrapper" #mainContainer>
+  <h3>Displaying Books</h3>
+    <button class="add-main-btn" (click)="openAddBookModal()" *appRole="'librarian'">
+      + Add New Book
+    </button>
+  <div class="search-container">
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchText" placeholder="Search by ID" (input)="onSearch()">
+      @if (searchText) {
+        <button class="clear-search" (click)="searchText=''; onSearch()">✕</button>
+      }
+    </div>
+    <div class="category-filter">
+      <select (change)="onCategoryChange($event)" class="cat-select">
+        <option value="">All Categories</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Fantasy">Fantasy</option>
+        <option value="Romance">Romance</option>
+      </select>
+    </div>
+  </div>
+  <div class="book-grid">
+    @for (b of book$ | async; track $index) {
+      <app-book-card [currentBook]="b" [role]="'librarian'" (edit)="onEditBook($event)" (delete)="onDeleteBook($event)"
+        (add)="onAddBook($event)">
+      </app-book-card>
+    }@empty {
+      <div class="no-results">
+        <p>No books found matching "{{searchText}}"</p>
+      </div>
+    }
+  </div>
+</div>
+
+
+<!-- @ViewChild Implementatio -->
+<div class="modal-overlay hidden" #modalOverlay (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div style="padding: 20px 20px 0 20px; display: flex; justify-content: space-between; align-items: center;">
+    </div>
+
+    <div class="modal-body" style="padding: 0 20px 20px 20px;">
+      <app-book-form (finished)="closeModal()" [editBookData]="selectedBook" 
+        (finished)="closeModal()">
+      </app-book-form>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="profile-container">
+  <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+
+  @if (user$ | async; as user) {
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar-circle">
+          {{ user.fullName.charAt(0) }}
+        </div>
+        <div class="header-info">
+          <h2>{{ user.fullName }}</h2>
+          <span class="role-tag">{{ user.role }}</span>
+          <span [class]="user.isActive ? 'badge-active' : 'badge-inactive'">
+            {{ user.isActive ? 'Verified Account' : 'Account Suspended' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="info-item">
+          <label>Username</label>
+          <p>{{ user.username }}</p>
+        </div>
+        <div class="info-item">
+          <label>Email Address</label>
+          <p>{{ user.email }}</p>
+        </div>
+        <div class="info-item">
+          <label>Phone Number</label>
+          <p>{{ user.phone || 'Not Provided' }}</p>
+        </div>
+        <div class="info-item">
+          <label>Member Since</label>
+          <p>{{ user.joinDate| date:'mediumDate' }}</p>
+        </div>
+        <div class="info-item full-width">
+          <label>Home Address</label>
+          <p>{{ user.address || 'No address on file' }}</p>
+        </div>
+      </div>
+    </div>
+  } @else if (loading) {
+    <div class="loader-container">
+        <div class="cyber-spinner"></div>
+        <p>Accessing Librarian Records...</p>
+    </div>
+  } @else {
+    <div class="error-state">
+      <p>⚠️ User not found in database or record has been restricted.</p>
+    </div>
+  }
+</div>

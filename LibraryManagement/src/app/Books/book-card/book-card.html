@@ -1,0 +1,21 @@
+<div class="book-card" [routerLink]="['/user/books', currentBook.id]" appHighlight>
+  <div class="card-header">
+    <span class="book-id">#{{currentBook.id}}</span>
+    <h4 class="book-title">{{currentBook.title}}</h4>
+    
+    <div class="actions">
+        <button class="action-btn edit-btn" (click)="editBtn($event)" *appRole="'librarian'">
+          <span class="icon">🖋️</span>
+        </button>
+        <button class="action-btn delete-btn" (click)="delBtn($event)" *appRole="'librarian'">
+          <span class="icon">🗑️</span>
+        </button>
+      
+        <!-- <button class="action-btn add-btn" (click)="addBtn($event)" *appRole="'user'">
+          <span class="icon">➕</span>
+        </button> -->
+      
+    </div>
+  </div>
+</div>
+

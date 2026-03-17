@@ -1,0 +1,40 @@
+<app-loading-spinner [isLoading]="isLoading"></app-loading-spinner>
+<div class="dashboard-container">
+    <div class="main-content">
+        <nav class="navbar">
+            <div class="welcome-section">
+                <span class="welcome-msg">Welcome, {{user?.userName | titlecase}} </span>
+            </div>
+
+            <!-- <div class="nav-links">
+                <a routerLink="/user/books" routerLinkActive="active">View Books</a>
+                <a routerLink="/librarian/dashboard" routerLinkActive="active">librarian dashboard</a>
+                @if (user?.role === 'librarian') {
+                <a routerLink="/librarian/userManagement" routerLinkActive="active">User Management</a>
+                }
+                @else {
+                <a routerLink="/user/cart" routerLinkActive="active">Book Cart</a>
+                }
+            </div> -->
+            <!-- Using App Role Directive -->
+            <div class="nav-links">
+                <a routerLink="/user/books" routerLinkActive="active">View Books</a>
+
+                <a routerLink="/librarian/dashboard" routerLinkActive="active">Librarian
+                    Dashboard</a>
+                <a *appRole="'librarian'" routerLink="/librarian/userManagement" routerLinkActive="active">User
+                    Management</a>
+
+                <a *appRole="'user'" routerLink="/user/cart" routerLinkActive="active">Book Cart</a>
+            </div>
+            <div class="action-section">
+                <button class="logout-btn" (click)="logout()">Logout</button>
+            </div>
+        </nav>
+        <div class="content-area">
+            <div class="dynamic-content">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+    </div>
+</div>

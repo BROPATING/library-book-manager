@@ -1,0 +1,211 @@
+/* Global Reset & Centering */
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed; /* Changed from min-height to fixed */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #0a0a0a;
+    z-index: 9999; /* Ensures it sits on top of everything */
+}
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* The Card Container */
+.fn-sec-login {
+    position: relative;
+    width: 350px;
+    padding: 40px;
+    background: #161616;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* The Animated Border (Professional Version) */
+.fn-sec-login::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Use a single accent color like Electric Blue or Coral */
+    background: conic-gradient(transparent, transparent, transparent, #00d2ff); 
+    animation: rotate 4s linear infinite;
+    z-index: 1;
+}
+
+/* The Card Inner Surface */
+.fn-sec-login::after {
+    content: '';
+    position: absolute;
+    inset: 2px; /* This creates the thin border look */
+    background: #161616;
+    border-radius: 15px;
+    z-index: 2;
+}
+
+/* The Form Content */
+.fn-sec-login form {
+    position: relative;
+    z-index: 10; /* Must be above the ::after layer */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fn-sec-login form h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Inputs */
+.fn-sec-login input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Crucial for padding */
+}
+
+.fn-sec-login input:focus {
+    border-color: #00d2ff;
+    background: #252525;
+    box-shadow: 0 0 8px rgba(0, 210, 255, 0.2);
+}
+
+h2{
+    font-weight: 800;
+}
+
+/* The Button */
+.fn-sec-login button {
+    margin-top: 10px;
+    padding: 14px;
+    background: #00d2ff;
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fn-sec-login button:hover {
+    background: rgb(53, 172, 212);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 px 25px rgba(0, 210, 255, 0.4);
+}
+
+/* Animation */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ----------- Form Validation -----------*/
+
+/* Container to stack input and error message */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Red border when invalid AND touched */
+input.ng-invalid.ng-touched {
+    border: 1px solid #ff4d4d !important;
+}
+
+/* Error message styling */
+.error {
+    color: #ff4d4d;
+    font-size: 11px;
+    margin-top: 4px;
+    text-align: left;
+}
+
+/* Make button look disabled */
+button:disabled {
+    background: #444;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none !important; /* Remove hover lift effect */
+}
+
+/* --- Professional Login Responsiveness --- */
+
+/* Mobile Devices (Under 480px) */
+@media (max-width: 480px) {
+    :host {
+        /* Ensure content doesn't get cut off on very short screens */
+        align-items: flex-start; 
+        padding-top: 10vh;
+        overflow-y: auto;
+    }
+
+    .fn-sec-login {
+        width: 85%; /* Use percentage instead of fixed px for fluid scaling */
+        padding: 30px 20px;
+        margin-bottom: 20px;
+    }
+
+    .fn-sec-login form h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Prevent auto-zoom on mobile focus and increase tap target */
+    .fn-sec-login input {
+        font-size: 16px; 
+        padding: 12px;
+    }
+
+    .fn-sec-login button {
+        padding: 16px; /* Larger hit area for thumbs */
+    }
+}
+
+/* Landscape Mode / Small Devices (Height sensitive) */
+@media (max-height: 500px) and (orientation: landscape) {
+    :host {
+        align-items: flex-start;
+        padding: 20px 0;
+    }
+
+    .fn-sec-login {
+        padding: 20px;
+    }
+
+    .fn-sec-login form {
+        gap: 10px; /* Tighter gap to fit vertical space */
+    }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    .fn-sec-login::before {
+        animation: none; /* Stops the rotating border for sensitive users */
+        background: #00d2ff; /* Keeps a solid accent border instead */
+    }
+}

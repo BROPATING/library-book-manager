@@ -1,0 +1,102 @@
+APP
+    Components · Templates · Directives · Services · Pipes · Forms · Routing · HTTP · Auth · Interceptors · Lazy Loading
+
+Services
+    browse, borrow, and return books
+
+Roles
+    User ---> browse the catalogue, borrow books, track their loans, and pay fines
+    Admin ---> add/edit books, manage all users, and view dashboard statistics.
+
+ToDo 1
+    Templates ---> Boiler Plate
+    Login interface
+    Auth
+    Guards
+    Role 
+        user and admin Login 
+        Rounting
+
+ToDo 2
+    Login fetch from backend
+    Backend Fetch
+    UI for books
+    Display Books
+
+
+ToDo 3
+    active nav bar
+    book list and card design
+    navigation 
+    
+ToDo 4
+    Register
+    body and other params in Model Book
+    book deatil using snapshot /:id
+    
+ToDo 5
+    Search Bar to View Books
+    Book Card Add btn to users
+    User Dashboard
+    (role === 'librarian) ? Admin DashBoard : User Status;
+
+ToDo 6
+    Return book 
+    renew
+
+ToDo 7
+    Admin Dashboard layout 
+    
+ToDo 8
+    Admin DashBoard 
+        Admin able to see which user added which book in form of table
+        Able to see the total fine for that specific user in form of table 
+        when click to card go to respective router  
+        details @Output
+    User Component 
+        Actions
+            add user
+            delete user btn (register)
+            activate and deactivate user
+        display list in form of table
+        Make btn for suspend make functional 
+    ViewBooks
+        basically card having that add, edit and del button
+        BookForm 
+            Go for reuse the component of bookForm for update book 
+            Use for both add and update book 
+            Using if and else role 
+            Update Book Form using if and else
+            edit button 
+
+
+ToDo 9
+    Fines   
+        For the book cart
+        confirm-dialog.component 
+        role.directive
+    loading-spinner.component
+    Pipes
+        days-until.pipe -- admin dashboard and cart
+        overdue-status.pipe -- returned and active
+        truncate.pipe
+    User Cart Issue
+        Total fine
+        (fine > 0) ? return : pay;
+        also card when click display front
+        add appHightlight dir
+
+ToDo 10
+    Code Cleaning
+        book.service — Methods: getAll(), getById(id), search(query, category), create(book), update(id, book), delete(id).
+        issue.service -- issue.service — Methods: getMyIssues(), borrowBook(bookId), returnBook(issueId), renewBook(issueId).
+        fine.service — Methods: getMyFines(), payFine(issueId).
+    add Image 
+
+Final Touch 
+    Last Check 
+    Responsiveness 
+    Documentation
+        ReadMe
+        Official Comments
+

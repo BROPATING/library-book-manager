@@ -1,0 +1,84 @@
+<div class="registration-container">
+  <div class="form-card">
+    <div class="form-header">
+      <h2>{{ isEditMode ? 'Edit Book Details' : 'Register New Book' }}</h2>
+      <p>{{ isEditMode ? 'Update the details for this book.' : 'Fill in the details to add a new volume to the library collection.' }}</p>
+    </div>
+
+    <form class="book-form" [formGroup]="bookForm" (ngSubmit)="register()">
+      <div class="form-grid">
+        
+        <div class="form-group full-width">
+          <label [class.error-label]="bookForm.get('title')?.invalid && bookForm.get('title')?.touched">Book Title</label>
+          <input type="text" formControlName="title" placeholder="e.g. The Great Gatsby" [class.input-error]="bookForm.get('title')?.invalid && bookForm.get('title')?.touched">
+          @if (bookForm.get('title')?.invalid && bookForm.get('title')?.touched) {
+            <small class="error-text">Title is required (min 3 chars)</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label [class.error-label]="bookForm.get('author')?.invalid && bookForm.get('author')?.touched">Author Name</label>
+          <input type="text" formControlName="author" placeholder="e.g. F. Scott Fitzgerald" [class.input-error]="bookForm.get('author')?.invalid && bookForm.get('author')?.touched">
+        </div>
+
+        <div class="form-group">
+          <label>ISBN Number</label>
+          <input type="text" formControlName="isbn" placeholder="e.g. 978-3-16-148410-0">
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select formControlName="category">
+            <option value="">Select Category</option>
+            <option value="fiction">Fiction</option>
+            <option value="science">Science</option>
+            <option value="history">History</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Publisher</label>
+          <input type="text" formControlName="publisher" placeholder="Publisher Name">
+        </div>
+
+        <div class="form-group">
+          <label>Published Date</label>
+          <input type="date" formControlName="publishedDate">
+        </div>
+
+        <div class="form-group">
+          <label>Shelf Position</label>
+          <input type="text" formControlName="position" placeholder="e.g. A-101">
+        </div>
+
+        <div class="form-group">
+          <label>Total Copies</label>
+          <input type="number" formControlName="totalCopies">
+          @if (bookForm.get('totalCopies')?.errors?.['min'] && bookForm.get('totalCopies')?.touched) {
+            <small class="error-text">Must have at least 1 copy</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Author ID (Legacy)</label>
+          <input type="number" formControlName="userId" placeholder="UserID">
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description</label>
+          <textarea formControlName="body" rows="3"></textarea>
+          @if (bookForm.get('body')?.invalid && bookForm.get('body')?.touched) {
+            <small class="error-text">Description must be at least 10 characters.</small>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="finished.emit()">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="bookForm.invalid">
+          {{ isEditMode ? 'Save Changes' : 'Register Book' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<app-loading-spinner [isLoading]="loading"></app-loading-spinner>
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <div class="title-section">
+            <h2>Librarian Control Panel</h2>
+            <p class="subtitle">Monitoring active loans and user compliance</p>
+        </div>
+    </div>
+
+    <!-- Card to display the overall data -->
+    <div class="stats-grid">
+        <div class="stat-card" appHighlight (click)="navigateTo('user')">
+            <span class="label">Total Users</span>
+            <div class="value-row">
+                <span class="icon">👥</span>
+                <span class="value">{{ stats?.users?.totalUsers || 0 }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card" appHighlight (click)="navigateTo('books')">
+            <span class="label">Library Catalog</span>
+            <div class="value-row">
+                <span class="icon">📚</span>
+                <span class="value">{{ stats?.books?.totalBooks || 0 }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card" appHighlight>
+            <span class="label">Books Issued</span>
+            <div class="value-row">
+                <span class="icon">📖</span>
+                <span class="value">{{ stats?.issues?.activeIssues|| 0 }}</span>
+            </div>
+        </div>
+
+        <div class="stat-card highlighted" appHighlight (click)="navigateTo('fines')">
+            <span class="label">Outstanding Fines</span>
+            <div class="value-row">
+                <span class="icon">💰</span>
+                <span class="value cyan">{{ stats?.fines?.totalUnpaidFines | currency:'USD':'symbol':'1.2-2'}}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Data for user book issues fine -->
+    <div class="table-wrapper">
+        <table class="cyber-table">
+            <thead>
+                <tr>
+                    <th>User Id</th>
+                    <th>Book Id</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Fine Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (issue of (issue$ | async); track issue.id) {
+                    <tr app-book-list [issue]="issue" (returnBook)="handleReturn($event)"
+                        (viewUser)="handleViewUser($event)" (renewBook)="handleRenew($event)">
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (showConfirm) {
+        <app-confirm-dialog 
+            [message]="confirmMessage"
+            (confirmed)="onDialogConfirm()"
+            (cancelled)="closeDialog()">
+        </app-confirm-dialog>
+    }
+</div>

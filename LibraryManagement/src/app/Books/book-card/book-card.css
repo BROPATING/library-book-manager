@@ -1,0 +1,196 @@
+:host {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.book-card {
+    background: #1e1e1e; /* Slightly lighter than the #0a0a0a background */
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    color: #00d2ff;
+}
+
+/* Subtle glow effect on hover */
+.book-card:hover {
+    transform: translateY(-5px);
+    border-color: #00d2ff;
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.1);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.book-id {
+    background: rgba(0, 210, 255, 0.1);
+    color: #00d2ff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.book-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    flex: 1;
+}
+
+.book-author {
+    margin: 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.label {
+    color: #666;
+    font-weight: 500;
+}
+
+/* --- Action Buttons Styling --- */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    z-index: 10;
+}
+
+/* Edit Button Style */
+.edit-btn {
+    color: #ffa500;
+}
+.edit-btn:hover {
+    background: rgba(255, 165, 0, 0.2);
+    border-color: #ffa500;
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.3);
+}
+
+/* ----- For Delete Btn -----*/
+.card-header {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    width: 100%;
+}
+
+.delete-btn {
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.2);
+    color: #ff4d4d;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10; /* Ensure it stays above the card link */
+}
+
+.delete-btn:hover {
+    background: #ff4d4d;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+}
+
+
+/* --- Professional Book Card Responsiveness --- */
+
+/* Tablets and Grid Adjustments */
+@media (max-width: 992px) {
+    .book-card {
+        padding: 16px;
+    }
+
+    .book-title {
+        font-size: 16px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    :host {
+        margin-bottom: 12px; /* Tighter vertical spacing */
+    }
+
+    .book-card {
+        padding: 14px;
+        /* Disable hover transform on mobile to prevent "sticky" hover states */
+        transform: none !important; 
+    }
+
+    .card-header {
+        gap: 10px;
+        /* Allow title to wrap if it's long, pushing actions to a new row if necessary */
+        flex-wrap: wrap; 
+    }
+
+    .book-title {
+        font-size: 15px;
+        min-width: 60%; /* Ensures title takes priority */
+    }
+
+    .actions {
+        /* Make buttons larger for "Fat Finger" accessibility */
+        gap: 12px; 
+    }
+
+    .action-btn {
+        width: 42px; /* Increased from 36px for easier touch */
+        height: 42px;
+        background: rgba(255, 255, 255, 0.05); /* Slightly more visible */
+    }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+    .card-header {
+        display: grid;
+        grid-template-columns: auto 1fr; /* ID and Title on top */
+        grid-template-areas: 
+            "id title"
+            "id actions";
+    }
+
+    .book-id {
+        grid-area: id;
+        align-self: start;
+    }
+
+    .book-title {
+        grid-area: title;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .actions {
+        grid-area: actions;
+        justify-content: flex-start;
+    }
+}

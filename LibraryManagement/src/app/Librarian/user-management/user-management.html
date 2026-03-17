@@ -1,0 +1,72 @@
+<app-loading-spinner [isLoading]="loading"></app-loading-spinner>
+<div class="user-mgmt-page" #mainContainer>
+    <div class="header-row">
+        <div class="title-group">
+            <h1>User Directory</h1>
+            <p class="subtitle">System Access Control & Librarian Records</p>
+        </div>
+        <button class="add-user-btn" (click)="addUser()">
+            + Register New User
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table class="cyber-table">
+            <thead>
+                <tr>
+                    <th>Ref ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (user of (users$ | async); track user.id) {
+                    <tr>
+                        <td class="id-cell">#{{user.id}}</td>
+                        <td class="user-name">{{ user.fullName }}</td>
+                        <td>{{ user.email }}</td>
+                        <td><span class="role-tag">{{ user.role | uppercase }}</span></td>
+                        <td>
+                            <span class="status-badge" [ngClass]="user.isActive ? 'active' : 'suspended'">
+                                {{ user.isActive ? 'Active' : 'Suspended' }}
+                            </span>
+                        </td>
+                        <td class="action-cells">
+                            <button class="view-btn" (click)="viewProfile(user.id)">View</button>
+                            <button class="toggle-btn" [ngClass]="user.isActive ? 'deactivate-btn' : 'activate-btn'"
+                                (click)="toggleStatus(user); $event.stopPropagation()">
+                                {{ user.isActive ? 'Suspend' : 'Activate' }}
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@if (showConfirmDialog) {
+<div class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-body">
+            <div class="warning-icon">⚠️</div>
+            <p>{{ confirmMessage }}</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" (click)="closeConfirmDialog()">Cancel</button>
+            <button class="btn-confirm" (click)="onConfirmAction()">Confirm</button>
+        </div>
+    </div>
+</div>
+}
+
+<div class="modal-overlay hidden" #modalOverlay (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <!-- <div class="modal-body" style="padding: 1.5rem; flex: 1; overflow-y: auto;">
+            <app-register (finished)="closeModal()"></app-register>
+        </div> -->
+        <app-register (finished)="closeModal()"></app-register>
+    </div>
+</div>

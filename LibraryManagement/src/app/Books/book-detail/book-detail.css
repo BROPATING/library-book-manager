@@ -1,0 +1,239 @@
+/* .details-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    color: white;
+}
+
+.back-btn {
+    background: transparent;
+    color: #00d2ff;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+    padding: 0;
+}
+
+.detail-header h1 {
+    font-size: 3rem;
+    margin: 0;
+    background: linear-gradient(to right, #fff, #00d2ff);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.info-section {
+    background: #161616;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #222;
+}
+
+.status-card {
+    background: #00d2ff;
+    color: #000;
+    padding: 30px;
+    border-radius: 20px;
+    height: fit-content;
+    text-align: center;
+}
+
+.count {
+    font-size: 48px;
+    font-weight: 800;
+    display: block;
+}
+
+.action-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+} */
+
+/* Container and Layout */
+.details-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #e0e0e0;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Larger space for description, smaller for actions */
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Header Styling */
+.detail-header {
+    margin-bottom: 40px;
+}
+
+.back-btn {
+    background: transparent;
+    border: none;
+    color: #00d2ff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    padding: 0;
+    transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+    transform: translateX(-5px);
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.4);
+}
+
+.detail-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    letter-spacing: -1px;
+    color: #ffffff;
+}
+
+.category-tag {
+    background: rgba(0, 210, 255, 0.1);
+    color: #00d2ff;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+/* Main Content Area */
+.info-section {
+    background: #121212;
+    border: 1px solid #222;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.info-section h3 {
+    color: #888;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.description-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+/* Metadata Grid */
+.metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    border-top: 1px solid #222;
+    padding-top: 30px;
+}
+
+.meta-item label {
+    display: block;
+    color: #555;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.meta-item p {
+    color: #fff;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Action/Status Card */
+.status-card {
+    background: linear-gradient(145deg, #1e1e1e, #141414);
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 100px; /* Sticks to top when scrolling */
+}
+
+.availability {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #222;
+    margin-bottom: 25px;
+}
+
+.count {
+    display: block;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #00d2ff;
+    line-height: 1;
+}
+
+.availability label {
+    color: #666;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.action-btn {
+    width: 100%;
+    background: #00d2ff;
+    color: #000;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: #00b4db;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+}
+
+/* Loading State */
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    .status-card {
+        position: relative;
+        top: 0;
+    }
+}

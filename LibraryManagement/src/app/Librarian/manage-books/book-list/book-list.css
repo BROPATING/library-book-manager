@@ -1,0 +1,267 @@
+/* The Table Row Container */
+:host {
+    display: table-row;
+    vertical-align: middle;
+    border-bottom: 1px solid #1f1f1f;
+    transition: background 0.2s ease;
+}
+
+/* Base Cell Styling */
+td {
+    padding: 1rem;
+    color: #cccccc;
+    font-size: 0.9rem;
+}
+
+/* ID Cells - Monospaced for a technical look */
+.id-cell {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    color: #666;
+    font-size: 0.85rem;
+    color: #00d2ff;
+    font-weight: bolder;
+    
+}
+
+/* Book Title - High contrast */
+.book-title {
+    color: #ffffff;
+    font-weight: 500;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Status Badges with Dynamic Colors */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Mapping [ngClass] to colors */
+.status-badge.issued, .status-badge.active {
+    background: rgba(0, 210, 255, 0.1);
+    color: #00d2ff;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+.status-badge.overdue {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 77, 77, 0.2);
+}
+
+.status-badge.returned {
+    background: rgba(46, 213, 115, 0.1);
+    color: #2ed573;
+    border: 1px solid rgba(46, 213, 115, 0.2);
+}
+
+/* Date Styling */
+.date-cell {
+    color: #888;
+}
+
+.overdue-text {
+    color: #ff4d4d !important;
+    font-weight: bold;
+}
+
+/* Fine Amount */
+.fine-cell {
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 40px; /* Gives the flexbox a consistent height */
+    height: 100%;     /* Fills the cell height */
+}
+
+.view-btn {
+    background: #222;
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.view-btn:hover {
+    background: #333;
+    color: #fff;
+    border-color: #444;
+}
+
+.return-btn {
+    background: linear-gradient(135deg, #00d2ff 0%, #007aff 100%);
+    color: #000;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: transform 0.1s;
+}
+
+.return-btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+}
+
+.return-btn:active {
+    transform: scale(0.96);
+}
+
+/* Hover effect */
+:host:hover td {
+    /* Glass Effect */
+    background-color: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(4px); /* Professional glass blur */
+    
+    /* Bottom Border - Professional Cyan */
+    border-bottom: 1px solid rgba(0, 210, 255, 0.5);
+    
+    /* Subtle lift effect */
+    color: #ffffff; 
+}
+
+/* Base Cell Styling */
+td {
+    padding: 1rem;
+    color: #cccccc;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #1f1f1f; /* Default subtle border */
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #00d2ff;
+    vertical-align: middle;
+}
+
+:host:hover td {
+    transform: scale(1.05); /* Slight pop for the fine amount */
+}
+
+/* Renew Btn */
+/* Existing return-btn stays as is... */
+
+.renew-btn {
+    background: transparent;
+    color: #00d2ff;
+    border: 1px solid #00d2ff;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.renew-btn:hover{
+    background-color: #00d2ff;
+    color: white;
+}
+
+.renew-btn:hover:not(:disabled) {
+    background: rgba(0, 210, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.renew-btn:disabled {
+    border-color: #444;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.renew-btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* Media Query */
+/* --- Responsive Issue Row --- */
+
+@media (max-width: 992px) {
+    /* Reduce padding and font size for small laptops/tablets */
+    td {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+    .book-title {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 1. Break the table structure */
+    :host {
+        display: block; 
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(0, 210, 255, 0.2);
+        border-radius: 12px;
+        background: rgba(15, 15, 15, 0.6);
+        padding: 1rem;
+        overflow: hidden;
+    }
+
+    /* 2. Make cells behave like flex rows */
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 0.8rem 0;
+        text-align: right;
+    }
+
+    /* 3. Disable the hover transform to prevent card jitter on touch */
+    :host:hover td {
+        transform: none;
+        background: transparent;
+    }
+
+    /* 4. Column Labels for Mobile */
+    td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: #00d2ff;
+        text-align: left;
+    }
+
+    /* 5. Specific Mobile Adjustments */
+    .book-title {
+        max-width: none;
+        white-space: normal;
+        text-align: right;
+    }
+
+    .actions {
+        width: 100%;
+        justify-content: stretch;
+        margin-top: 10px;
+    }
+
+    .renew-btn, .return-btn {
+        flex: 1; /* Make buttons equal width on mobile */
+        justify-content: center;
+        padding: 10px;
+    }
+
+    /* Remove the bottom border from the last cell (Actions) */
+    td:last-child {
+        border-bottom: none;
+    }
+}

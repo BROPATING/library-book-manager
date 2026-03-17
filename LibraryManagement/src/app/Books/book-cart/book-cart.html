@@ -1,0 +1,73 @@
+<app-loading-spinner [isLoading]="isLoading"></app-loading-spinner>
+
+@if (showConfirm) {
+  <app-confirm-dialog 
+    [message]="confirmMessage"
+    (confirmed)="onDialogConfirm()"
+    (cancelled)="closeDialog()">
+  </app-confirm-dialog>
+}
+<div class="cart-container">
+  <div class="cart-header">
+    <h2>📚 My Borrowed Books</h2>
+    @if (totalFineAmount > 0) {
+      <div class="fine-badge">
+        Total Fine: {{ totalFineAmount | currency:'INR' }}
+      </div>
+    }
+    <p>Below are the volumes currently issued to your account.</p>
+  </div>
+
+  <div class="book-grid">
+    @for (issue of issueBook$ | async; track issue.id) {
+        <div class="book-item-card" appHighlight> 
+        <div class="card-content">
+          <span class="issue-tag">Issue #{{issue.id}}</span>
+          <h4>{{(issue.book?.title ?? '') | truncate:35}}</h4>
+          <p>By {{issue.book?.author}}</p>
+          
+          <div class="card-footer">
+            <div class="due-info">
+                <span class="due-date">Due: {{ issue.dueDate | date:'mediumDate' }}</span>
+                <small class="time-left" [class.text-danger]="(issue | overDue) === 'overdue'">
+                    ({{ issue.dueDate | daysUntil }})
+                </small>
+            </div>
+            @if (issue.status === "issued") {
+              <!-- <button class="renew-btn" (click)="renewBook(issue.id)">
+                Renew
+              </button>
+              <button class="return-btn" (click)="onReturn(issue.id)">
+                Return Book
+              </button> -->
+              <div class="action-buttons">
+                <button class="renew-btn" (click)="renewBook(issue.id)">
+                  Renew
+                </button>
+                @if (issue.fineAmount > 0) {
+                  <button class="fine-btn" (click)="onPay(issue.id)">
+                    Pay Fine
+                  </button>
+                }
+                  <button class="return-btn" (click)="onReturn(issue.id)">
+                    Return Book
+                  </button>
+                
+                
+              </div>
+            } @else if(issue.status === "returned"){
+                <button class="returned-status">✓ Returned</button>
+            }
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-cart">
+        <div class="empty-icon">📂</div>
+        <h3>No books found</h3>
+        <p>You haven't borrowed any books yet.</p>
+        <button class="browse-btn" routerLink="/user/books">Browse Collection</button>
+      </div>
+    }
+  </div>
+</div>

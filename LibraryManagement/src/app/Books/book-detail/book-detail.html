@@ -1,0 +1,49 @@
+<div class="details-container" @slideIn>
+  
+  @for (book of book$ | async; track $index) {
+    <div class="detail-header">
+      <button class="back-btn" routerLink="/user/books">← Back to Collection</button>
+      <h1>{{book.title}}</h1>
+      <span class="category-tag">{{book.category}}</span>
+    </div>
+
+    <div class="details-grid">
+      <div class="info-section">
+        <h3>Description</h3>
+        <p class="description-text">{{book.body}}</p>
+        
+        <div class="metadata-grid">
+          <div class="meta-item">
+            <label>Added Date</label>
+            <p>{{book.addedDate | date:'mediumDate'}}</p>
+          </div>
+          <div class="meta-item">
+            <label>ISBN</label>
+            <p>{{book.isbn}}</p>
+          </div>
+          <div class="meta-item">
+            <label>Added By</label>
+            <p>User {{book.userId}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="availability">
+          <span class="count">{{book.availableCopies}}</span>
+          <label>Copies Available</label>
+        </div>
+        <button class="action-btn" (click)="openConfirm(book.id)">
+          {{book.availableCopies > 0 ? 'Borrow this Book' : 'Out of stock'}}
+        </button>
+      </div>
+    </div>
+  } 
+  @if (showConfirm) {
+    <app-confirm-dialog
+      [message]="confirmMsg"
+      (confirmed)="onConfirmBorrow()"
+      (cancelled)="onCancel()">
+    </app-confirm-dialog>
+  }
+</div>

@@ -1,0 +1,37 @@
+<td class="id-cell">#{{ issue.userId }}</td>
+
+<td class="id-cell">#{{ issue.bookId }}</td>
+<td class="book-title">{{ (issue.book?.title || 'N/A') | truncate:25}}</td>
+
+<td>
+  <span class="status-badge" [ngClass]="issue.status">
+    {{ issue.status | titlecase }}
+  </span>
+</td>
+
+<td class="date-cell">{{ issue.issueDate | date:'mediumDate' }}</td>
+<td class="date-cell" [class.overdue-text]="(issue | overDue) === 'overdue'">
+  <div class="date-main">{{ issue.dueDate | date:'mediumDate' }}</div>
+  <small class="days-remaining">({{ issue.dueDate | daysUntil }})</small>
+</td>
+
+<!-- Pipe application to the pipe to the styling -->
+<td class="fine-cell" [style.color]="issue.fineAmount | colorPipe">
+  {{ (issue.fineAmount || 0) | currency:'USD':'symbol':'1.2-2' }}
+</td>
+
+<td>
+  <div class="actions">
+    <!-- <button class="view-btn" (click)="onViewUser()">Deatils</button>     -->
+
+    @if (issue.status !== 'returned') {
+      <button 
+        class="renew-btn" 
+        (click)="onRenew()"
+        [title]="issue.renewCount >= 2 ? 'Maximum renewals reached' : 'Extend due date by 14 days'">
+        Renew 
+      </button>
+      <button class="return-btn" (click)="onReturn()">Return Book</button>
+    }
+  </div>
+</td>

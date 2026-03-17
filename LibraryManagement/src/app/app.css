@@ -1,0 +1,246 @@
+/* Layout Reset & Root */
+/* :host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #0a0a0a;
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+} */
+/* Layout Reset & Root */
+:host {
+    display: block; /* Change from flex to block */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    min-height: 100vh;
+    width: 100%;
+    /* top: 0;
+    left: 0;
+    position: fixed;  */
+}
+
+/* Ensure the container stretches full width */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Add this to make sure main-content takes up space */
+.main-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-area {
+    flex: 1;
+    max-width: 1200px;
+    width: 90%;
+    margin: 40px auto; /* This keeps your box centered horizontally */
+}
+
+/* Navbar: The Professional Header */
+.navbar {
+    position: sticky; /* Keep it at the top while scrolling */
+    top: 0;
+    z-index: 1000;
+    background: rgba(17, 17, 17, 0.95); /* Slight transparency */
+    backdrop-filter: blur(10px); /* Modern frosted glass effect */
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; 
+    align-items: center;
+    padding: 0 50px;
+    height: 72px;
+    border-bottom: 1px solid #222;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Center Links */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #999;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase; /* Professional nav style */
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 24px 0; /* Matches navbar height for full hit area */
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #00d2ff;
+    border-bottom: 2px solid #00d2ff;
+}
+
+.nav-links a.active {
+    color: #00d2ff;
+    border-bottom: 2px solid #00d2ff;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+}
+
+/* Welcome Section */
+.welcome-section {
+    font-size: 14px;
+    color: #888;
+}
+
+.welcome-msg {
+    color: #00d2ff;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+/* Right Section & Logout */
+.action-section {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.logout-btn {
+    background: rgba(255, 77, 77, 0.1); /* Subtle red tint */
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 77, 77, 0.5);
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #ff4d4d;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 77, 77, 0.2);
+}
+
+/* Content Area Card */
+.content-area {
+    flex: 1;
+    max-width: 1300px;
+    width: 95%;
+    margin: 40px auto;
+}
+
+.dynamic-content {
+    background: #121212;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #222;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: slideIn 0.4s ease-out;
+}
+
+/* Better Animation */
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+
+/* Media Query */
+/* --- Professional Responsiveness --- */
+
+/* Tablets and Small Laptops (under 1024px) */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 24px;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .content-area {
+        margin: 24px auto;
+        width: 96%;
+    }
+}
+
+/* Tablets / Large Phones (under 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        display: flex; /* Switch from Grid to Flex for easier alignment */
+        justify-content: space-between;
+        height: auto;
+        padding: 12px 20px;
+        flex-wrap: wrap; /* Allow wrapping for small screens */
+    }
+
+    .welcome-section {
+        order: 1;
+    }
+
+    .action-section {
+        order: 2;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%; /* Force navigation to its own row */
+        justify-content: flex-start;
+        gap: 15px;
+        margin-top: 10px;
+        border-top: 1px solid #222;
+        overflow-x: auto; /* Scrollable nav if too many items */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+        font-size: 12px;
+        white-space: nowrap; /* Prevent text wrapping in nav */
+    }
+
+    .dynamic-content {
+        padding: 20px; /* Reduced padding for mobile */
+        border-radius: 12px;
+    }
+}
+
+/* Small Mobile Devices (under 480px) */
+@media (max-width: 480px) {
+    .welcome-section {
+        font-size: 12px;
+    }
+
+    .logout-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .content-area {
+        margin: 15px auto;
+    }
+    
+    .nav-links {
+        gap: 12px;
+    }
+}

@@ -1,0 +1,134 @@
+/* Reuse your existing overlay logic or keep this if it's standalone */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Darker backdrop for focus */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Higher than other elements */
+    backdrop-filter: blur(5px);
+}
+
+.modal-card {
+    background: #1a1a1a; /* Matches your search bar & modal-content */
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid #333; /* Subtler border than the form modal */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-card h3 {
+    color: #00d2ff;
+    margin-top: 0;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.modal-card p {
+    color: #cccccc;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Base button styling to match your 'add-main-btn' logic */
+button {
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+/* Neutral/Cancel Button */
+.btn-cancel {
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn-cancel:hover {
+    background: #444;
+    transform: translateY(-2px);
+}
+
+/* Action/Confirm Button (Cyan Gradient) */
+.btn-confirm {
+    background: linear-gradient(135deg, #00d2ff 0%, #007aff 100%);
+    color: #000; /* Black text for high contrast on cyan */
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+}
+
+.btn-confirm:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+}
+
+/* Use your existing slideIn animation */
+@keyframes slideIn {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- Professional Modal Responsiveness --- */
+
+@media (max-width: 480px) {
+    .modal-card {
+        padding: 1.5rem; /* Tighter padding for small screens */
+        width: 85%;      /* Slightly more breathing room on the sides */
+        border-radius: 12px;
+    }
+
+    .modal-card p {
+        font-size: 15px; /* Optimizing readability */
+        margin-bottom: 1.5rem;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse; /* Stack buttons: Cancel on bottom */
+        gap: 10px;
+        width: 100%;
+    }
+
+    .modal-footer button {
+        width: 100%;      /* Full-width buttons for better touch targets */
+        padding: 14px 0;  /* Slightly taller for thumb accuracy */
+        font-size: 13px;
+    }
+
+    /* Subtle adjustment to animation for mobile performance */
+    @keyframes slideIn {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+}
+
+/* Landscape Mode / Short Screens */
+@media (max-height: 400px) and (orientation: landscape) {
+    .modal-card {
+        padding: 1rem;
+        max-width: 500px;
+    }
+    
+    .modal-card p {
+        margin-bottom: 1rem;
+    }
+}

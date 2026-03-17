@@ -1,0 +1,410 @@
+/* --- Global Container --- */
+.user-mgmt-page {
+    background: #050505;
+    min-height: 100vh;
+    padding: 2rem;
+    color: #e0e0e0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    transition: filter 0.4s ease;
+}
+
+/* --- Header & Buttons --- */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+    padding-bottom: 1rem;
+}
+
+.add-user-btn {
+    background: linear-gradient(135deg, #00d2ff 0%, #007aff 100%);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+    transition: transform 0.2s;
+}
+
+.add-user-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+/* --- Table Design --- */
+.table-container {
+    background: rgba(15, 15, 15, 0.9);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.cyber-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-spacing: 0;
+}
+.cyber-table td {
+    padding: 0 1rem;        
+    height: 64px;
+    padding: 1rem;
+    height: 60px;             
+    vertical-align: middle;
+    box-sizing: border-box;   
+    border-bottom: 1px solid #00d2ff; 
+    box-sizing: border-box;   
+    color: #cccccc;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.cyber-table th {
+    text-align: left;
+    padding: 1rem;
+    color: #00d2ff;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(0, 210, 255, 0.03);
+    border-bottom: 2px solid #1f1f1f;
+}
+
+/* --- Row Hover Effect (The Glass Effect you loved) --- */
+tr {
+    border-bottom: 1px solid #1f1f1f;
+    transition: all 0.3s ease;
+}
+
+tr:hover td {
+    background-color: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+tr:hover {
+    background: rgba(0, 210, 255, 0.02);
+}
+.role-tag{
+    color: #00d2ff;
+    font-weight: 500;
+}
+
+td {
+    padding: 1rem;
+    color: #cccccc;
+    border-bottom: 1px solid #00d2ff;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+/* --- Specific Cell Styling --- */
+.id-cell {
+    font-family: 'JetBrains Mono', monospace;
+    color: #00d2ff !important;
+    font-weight: 800;
+}
+
+.user-name {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* --- Status Badges --- */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-badge.active {
+    background: rgba(46, 213, 115, 0.1);
+    color: #2ed573;
+    border: 1px solid rgba(46, 213, 115, 0.2);
+}
+
+.status-badge.suspended {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 77, 77, 0.2);
+}
+
+/* --- Action Buttons --- */
+.action-cells { 
+    display: flex;
+    gap: 8px;
+    align-items: center;      
+    height: 100%;
+    height: 64px;             
+    margin: 0;
+}
+
+.view-btn {
+    background: #222;
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.view-btn:hover { border-color: #00d2ff; color: #fff; }
+
+.toggle-btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+.view-btn, .toggle-btn {
+    margin: 0;
+    line-height: 1;           
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;            
+}
+
+.activate-btn { background: #00d2ff; color: #000; }
+.deactivate-btn { background: rgba(255, 77, 77, 0.2); color: #ff4d4d; border: 1px solid #ff4d4d; }
+.deactivate-btn:hover { background: #ff4d4d; color: #fff; }
+
+/* --- Modal & Blur --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.2); z-index: 9999;
+    display: flex; justify-content: center; align-items: center;
+    backdrop-filter: blur(8px);
+}
+.hidden { display: none !important; }
+
+
+
+/* New */
+/* --- Modal Layout Fix --- */
+
+.modal-content {
+    background: #0f0f0f; 
+    border: 1px solid #00d2ff;
+    border-radius: 12px; 
+    width: 90%;
+    max-width: 550px; 
+    max-height: 90vh; 
+    display: flex; 
+    flex-direction: column; 
+    
+    /* FIX 1: Prevents any content from leaking out sideways */
+    overflow: hidden; 
+    
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.4);
+    animation: slideIn 0.3s ease-out;
+}
+
+.modal-body {
+    flex: 1; 
+    
+    /* FIX 2: Only allow vertical scrolling, block horizontal */
+    overflow-y: auto;
+    overflow-x: hidden; 
+    
+    /* FIX 3: Ensures padding doesn't add to the width */
+    box-sizing: border-box; 
+    
+    padding: 0px;
+    scrollbar-width: thin;
+    scrollbar-color: #00d2ff #1a1a1a;
+}
+
+/* Custom Scrollbar */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-body::-webkit-scrollbar-thumb {
+    background: #00d2ff;
+    border-radius: 10px;
+}
+/* --- Custom Confirmation Dialog Styling --- */
+.modal-card {
+    background: #111;
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 210, 255, 0.1);
+    text-align: center;
+    animation: modalScale 0.2s ease-out;
+}
+
+@keyframes modalScale {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.warning-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.modal-body p {
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-cancel, .btn-confirm {
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid #444;
+    color: #888;
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+/* --- Background Blur Effect --- */
+.blurred-bg {
+    filter: blur(8px) brightness(0.7);
+    pointer-events: none; /* Prevents clicking things behind the modal */
+    user-select: none;
+}
+
+.btn-confirm {
+    background: #00d2ff;
+    border: none;
+    color: #000;
+}
+
+.btn-confirm:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* --- User Management Responsiveness --- */
+
+/* Tablets and Small Laptops */
+@media (max-width: 1024px) {
+    .user-mgmt-page {
+        padding: 1.5rem;
+    }
+    
+    .cyber-table {
+        table-layout: auto; /* Allow columns to breathe */
+    }
+
+    /* Hide less critical columns to save space */
+    .cyber-table th:nth-child(1), 
+    .cyber-table td:nth-child(1) { 
+        display: none; 
+    }
+}
+
+/* Mobile Devices - The "Card" Transformation */
+@media (max-width: 768px) {
+    .header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .add-user-btn {
+        width: 100%; /* Easy to tap on mobile */
+        text-align: center;
+    }
+
+    /* Transform Table to Cards */
+    .cyber-table, 
+    .cyber-table thead, 
+    .cyber-table tbody, 
+    .cyber-table th, 
+    .cyber-table td, 
+    .cyber-table tr { 
+        display: block; 
+    }
+
+    .cyber-table thead {
+        display: none; /* Hide headers on mobile */
+    }
+
+    .cyber-table tr {
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(0, 210, 255, 0.2);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 1rem;
+    }
+
+    .cyber-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        height: auto;
+        padding: 0.75rem 0;
+        text-align: right;
+    }
+
+    .cyber-table td::before {
+        content: attr(data-label); /* Add labels back in */
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: #00d2ff;
+        float: left;
+    }
+
+    .cyber-table td:last-child {
+        border-bottom: none;
+        justify-content: center;
+        padding-top: 1rem;
+    }
+
+    .action-cells {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .view-btn, .toggle-btn {
+        flex: 1;
+    }
+
+    /* Modal Adjustments */
+    .modal-content {
+        width: 95%;
+        max-height: 85vh;
+    }
+}
+
+/* Landscape orientation for mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .user-mgmt-page {
+        padding: 1rem;
+    }
+    .header-row {
+        margin-bottom: 1rem;
+    }
+}
